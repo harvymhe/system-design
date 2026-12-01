@@ -44,3 +44,27 @@ jobs:
       # TODO 3: correr las pruebas de ReservaU, con -v para ver cada una.
       - name: Correr las pruebas
         run: pytest -v
+
+pruebas_e2e:
+  needs: pruebas_unitarias
+  runs-on: ubuntu-latest
+  defaults:
+    run:
+      working-directory: laboratorios/semana-15-sesion-01
+  steps:
+      - name: Bajar el codigo del commit
+        uses: actions/checkout@v4
+
+      # TODO 2: instalar Python 3.12, la misma version del devcontainer.
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar las dependencias del curso
+        run: pip install -r ../../requirements.txt
+
+      # TODO 3: correr las pruebas de ReservaU, con -v para ver cada una.
+      - name: Correr las pruebas
+        run: pytest -m "e2e" -v
+    
